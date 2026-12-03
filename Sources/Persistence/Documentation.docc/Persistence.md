@@ -13,7 +13,7 @@ The protocol is generic over a `Scope`: the set of repositories a transaction ex
 case declares the scope it needs as a protocol, the application's concrete scope conforms to all
 of them, and the database builds a fresh scope on each transaction's connection.
 
-## Example
+### Example
 
 A use case declares the scope it needs and takes `any Database` over it:
 

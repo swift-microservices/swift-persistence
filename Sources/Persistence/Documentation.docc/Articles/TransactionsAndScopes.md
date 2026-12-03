@@ -2,7 +2,13 @@
 
 What a transaction hands to the work inside it, and how a use case asks for it.
 
-## One boundary, one shape
+## Overview
+
+An application and a database driver meet at one transaction boundary, and each use case names the
+part of the scope it needs. The sections below describe that boundary and its isolation rules, the
+lifetime and shape of a scope, and what a conforming database is responsible for.
+
+### One boundary, one shape
 
 An application's persistence has one entry point: ``Database/withTransaction(_:)``. The closure
 it takes is the unit of work. When the closure returns, the transaction commits; when it throws,
@@ -17,7 +23,7 @@ The callback is nonescaping. It does not require `@Sendable`, which would restri
 or `@concurrent`, which would change its execution contract. The database handle, scope, and
 result remain `Sendable` as part of this API's contract.
 
-## A scope is what the work may touch
+### A scope is what the work may touch
 
 The `Scope` is the value handed to the closure. It holds repositories, each built on the
 transaction's connection, so every operation inside the closure shares one transaction.
@@ -51,7 +57,7 @@ The application's concrete scope conforms to every use case's scope protocol, an
 composition root supplies one database for all of them. A test supplies a scope of mocks. The
 use case is written once against the protocol and sees neither.
 
-## What a database knows
+### What a database knows
 
 A conforming database knows how to begin, commit, and roll back, how to build a scope on a
 connection, and, if the application needs it, how to configure the session for the caller. It
