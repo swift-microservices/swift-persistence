@@ -48,6 +48,5 @@ deliberately small. Read this before changing anything.
 
 ## CI
 
-The standard library CI from the swift-microservices-architect skill
-([A library's CI workflows](https://github.com/swift-microservices/swift-microservices-architect-skill/blob/main/skills/swift-microservices-architect/references/delivery.md#a-librarys-ci-workflows)).
+The standard library CI from [ci](https://github.com/swift-microservices/ci#a-library).
 No exceptions.
